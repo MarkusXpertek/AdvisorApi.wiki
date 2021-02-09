@@ -94,5 +94,19 @@ Using packages from GitHub in your project is similar to using packages from nug
 &lt;/Project&gt;
 </pre>
 3. Install the packages with the restore command.
+-dotnet restore
+# Docker Build with package and environment variables
+## ENV vs ARG
+- ENV
+ENV is a environment variable and can not be set during build.
+- ARG
+ARG can be set during build and can therefore be used to pass values at Build time and set ENV=ARG in dockerfile 
+# Dockerfile
+The folowing lines sets a ENV value equal to the value ARG, and displayes there values.
 
-dotnet restore
+-ARG Nuget_PasswordArg
+-ENV Nuget_PasswordEnv=$Nuget_PasswordArg
+-RUN echo "Arg $Nuget_PasswordArg, ENV $Nuget_PasswordEnv"
+
+The ARG value is passed in the docker build command:
+- docker build . --build-arg Nuget_PasswordArg=value
