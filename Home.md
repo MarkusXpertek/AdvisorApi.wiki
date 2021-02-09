@@ -32,11 +32,11 @@ When publishing, you need to use the same value for OWNER in your csproj file th
 
 ## Authenticate to GitHub Packages
 
-1 Create a new project.
+1. Create a new project.
 
 - dotnet new console --name OctocatApp
 
-2 Add your project's specific information to your project's file, which ends in .csproj. You must replace:
+2. Add your project's specific information to your project's file, which ends in .csproj. You must replace:
 
 - OWNER with the name of the user or organization account that owns the repository containing your project.
 - REPOSITORY with the name of the repository containing the package you want to publish.
@@ -58,11 +58,11 @@ When publishing, you need to use the same value for OWNER in your csproj file th
 &lt;/Project/&gt;
 </pre>
 
-3 Package the project.
+3. Package the project.
 
 - dotnet pack --configuration Release 
 
-4 Publish the package using the key you specified in the nuget.config file.
+4. Publish the package using the key you specified in the nuget.config file.
 
 - dotnet nuget push "bin/Release/OctocatApp.1.0.0.nupkg" --source "github"
 
@@ -94,7 +94,8 @@ Using packages from GitHub in your project is similar to using packages from nug
 &lt;/Project&gt;
 </pre>
 3. Install the packages with the restore command.
--dotnet restore
+- dotnet restore
+
 # Docker Build with package and environment variables
 ## ENV vs ARG
 - ENV
