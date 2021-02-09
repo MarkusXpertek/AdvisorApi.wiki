@@ -96,6 +96,25 @@ Using packages from GitHub in your project is similar to using packages from nug
 3. Install the packages with the restore command.
 - dotnet restore
 
+# Installing from docker container
+To install youre package from a container and not VS you will need to do the following:
+1. in solution folder add a file named nuget.config
+2. add the following to the file
+<pre>
+&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;configuration&gt;
+  &lt;packageSources&gt;
+    &lt;add key="github" value="https://nuget.pkg.github.com/MarkusXpertek/index.json" /&gt;
+  &lt;/packageSources&gt;
+  &lt;packageSourceCredentials&gt;
+    &lt;github&gt;
+      &lt;add key="Username" value="MarkusXpertek"/&gt;
+      &lt;add key="ClearTextPassword" value="%Nuget_PasswordEnv%"/&gt;
+    &lt;/github&gt;
+  &lt;/packageSourceCredentials&gt;
+&lt;/configuration&gt;
+</pre>
+
 # Docker Build with package and environment variables
 ## ENV vs ARG
 - ENV
@@ -109,5 +128,29 @@ The folowing lines sets a ENV value equal to the value ARG, and displayes there 
 - ENV Nuget_PasswordEnv=$Nuget_PasswordArg
 - RUN echo "Arg $Nuget_PasswordArg, ENV $Nuget_PasswordEnv"
 
+-To access the ENV from the nuget:
+
+<pre>
+&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;configuration&gt;
+  &lt;packageSources&gt;
+    &lt;add key="github" value="https://nuget.pkg.github.com/MarkusXpertek/index.json" /&gt;
+  &lt;/packageSources&gt;
+  &lt;packageSourceCredentials&gt;
+    &lt;github&gt;
+      &lt;add key="Username" value="MarkusXpertek"/&gt;
+      &lt;add key="ClearTextPassword" value="%Nuget_PasswordEnv%"/&gt;
+    &lt;/github&gt;
+  &lt;/packageSourceCredentials&gt;
+&lt;/configuration&gt;
+</pre>
 The ARG value is passed though in the docker build command:
 - docker build . --build-arg Nuget_PasswordArg=value
+
+# Workflow implimentation
+To access youre github nuget package from a github action you need to pass the nuget password via a environment secret. If you do attemt to save the password whitch is a PAT (personal access token) in youre repo as text, github will automatically remove youre PAT and access to youre package will be denied.
+- Step 1: Create a repo secret on github and save the token to youre package there.
+- Step 2: in youre Action.yml file Add the following to youre build command:
+  - run: docker build . <strong>--build-arg Nuget_PasswordArg=${{secrets.NAMEOFSECRET}}</strong> --file Dockerfile --tag my-image-name:$(date +%s) 
+
+
