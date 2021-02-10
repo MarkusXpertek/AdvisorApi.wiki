@@ -246,7 +246,7 @@ ARG can be set during build but not used during run therefore ARG can be used to
 
 # Dockerfile 
 
-The following lines sets a ENV value equal to the value of an ARG, and displays there values. 
+The following lines sets a ENV value equal to the value of an ARG, and displays there values. These line must be pasted just before "dotnet restore .." is ran. 
 
   
 
@@ -307,7 +307,31 @@ To access your github nuget package from a github action you need to pass the nu
   - run: docker build. <strong>--build-arg Nuget_PasswordArg=${{secrets.NAMEOFSECRET}}</strong> --file Dockerfile --tag my-image-name:$(date +%s)  
 
   
+# Action with docker-compose
+<pre>
+name: Docker Image CI
 
- 
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  sample-job-1:
+      runs-on: ubuntu-latest
+      steps:
+          - name: step-1
+            run: echo "${NUGET_CUSTOMFEEDPASSWORD}"
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v2
+    - name: Build the Docker image
+      run: docker build . --build-arg Nuget_PasswordArg=${{secrets.NUGET_CUSTOMFEEDPASSWORD}} --file Dockerfile --tag my-image-name:$(date +%s) 
+</pre>
 
  
