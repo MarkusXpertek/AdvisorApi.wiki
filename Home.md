@@ -309,29 +309,38 @@ To access your github nuget package from a github action you need to pass the nu
   
 # Action with docker-compose
 <pre>
-name: Docker Image CI
+# This is a basic workflow to help you get started with Actions
 
+name: CI
+
+# Controls when the action will run. 
 on:
+  # Triggers the workflow on push or pull request events but only for the master branch
   push:
     branches: [ master ]
   pull_request:
     branches: [ master ]
 
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
-  sample-job-1:
-      runs-on: ubuntu-latest
-      steps:
-          - name: step-1
-            run: echo "${NUGET_CUSTOMFEEDPASSWORD}"
-
+  # This workflow contains a single job called "build"
   build:
+    # The type of runner that the job will run on
+    runs-on: Ubuntu-18.04
 
-    runs-on: ubuntu-latest
-
+    # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-    - uses: actions/checkout@v2
-    - name: Build the Docker image
-      run: docker build . --build-arg Nuget_PasswordArg=${{secrets.NUGET_CUSTOMFEEDPASSWORD}} --file Dockerfile --tag my-image-name:$(date +%s) 
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v2
+      # # Build the two required docker images into the local docker image repo from this version of the code.
+      - run: docker build . -t markusxpertek/advisorapi:latest --build-arg Nuget_PasswordArg=${{secrets.NUGET_CUSTOMFEEDPASSWORD}} --file Dockerfile --tag my-image-name:$(date +%s)
+      # # Start the quickstart instance, as it models a fully featured running CreditDataReportSesrvice environment, which is ideal for running Postman tests against.
+      - run: docker-compose -v
+      - run: docker-compose -f Docker/docker-compose.yml up -d
+      
 </pre>
 
  
