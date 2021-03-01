@@ -1,4 +1,4 @@
-# Docker Github Packages
+# Action that push Docker Image to gitub Packages
 The following action tests the docker-compose file and Publish image to github Packages.
 <pre>
 
