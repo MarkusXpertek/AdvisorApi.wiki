@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@v2
       # # Build the required docker images into the local docker image repo from this version of the code.
       - run: docker build . -t markusxpertek/advisorapi:latest --build-arg Nuget_PasswordArg=${{secrets.NUGET_CUSTOMFEEDPASSWORD}} --file Dockerfile --tag my-image-name:$(date +%s)
-      # # Start the quickstart instance, as it models a fully featured running CreditDataReportSesrvice environment, which is ideal for running Postman tests against.
+      # # Start the quickstart instance, as it models a fully featured running advisorapi:latest environment, which is ideal for running Postman tests against.
       - run: docker-compose -v
       - run: docker-compose -f Docker/docker-compose.yml up -d
 
